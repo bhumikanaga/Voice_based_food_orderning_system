@@ -1,0 +1,106 @@
+.outerFooter {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: auto;
+    z-index: 1;
+    position: relative;
+}
+
+.Footer {
+    width: 95%;
+    background: linear-gradient(135deg, #831843, #9d174d);
+    backdrop-filter: blur(10px);
+    border-radius: 24px;
+    padding: 40px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 10px 30px rgba(131, 24, 67, 0.18);
+}
+
+.FooterContent {
+    width: 90%;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 40px;
+}
+
+.FooterSection {
+    flex: 1;
+    min-width: 200px;
+    text-align: left;
+}
+
+.FooterSection h3 {
+    color: white;
+    font-size: 24px;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.FooterSection ul {
+    list-style: none;
+    padding: 0;
+}
+
+.FooterSection ul li {
+    margin-bottom: 10px;
+}
+
+.FooterSection ul li a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 18px;
+    transition: color 0.3s;
+}
+
+.FooterSection ul li a:hover {
+    color: #ffffff;
+    padding-left: 4px;
+}
+
+.SocialIcons {
+    display: flex;
+    gap: 15px;
+    transition: all 0.3s ease;
+}
+
+.SocialIcons a {
+    color: white;
+    text-decoration: none;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(255,255,255,0.18);
+    backdrop-filter: blur(8px);
+    transition: all 0.3s ease;
+}
+
+.SocialIcons a:hover {
+    background-color: #ffffff55;
+    transform: translateY(-3px) scale(1.08);
+}
+
+.FooterBottom {
+    margin-top: 30px;
+    text-align: center;
+    color: #FFFFFFCC;
+    font-size: 18px;
+    border-top: 1px solid #FFFFFF33;
+    padding-top: 20px;
+    width: 90%;
+    line-height: 1.5;
+    border-top: 1px solid rgba(255,255,255,0.18);
+}
+.FooterSection p{
+    color: #f3d7e4;
+    line-height: 1.7;
+    font-size: 16px;
+}

@@ -1,0 +1,1 @@
+GROQ_API_KEY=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

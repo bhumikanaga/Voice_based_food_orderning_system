@@ -129,19 +129,32 @@ const VoiceAssistant = () => {
         break;
 
       case 'ORDER':
-        if (commandData.items?.length) {
-          for (const item of commandData.items) {
-            const foodItem = foodData.find(f =>
-              f.FoodName.toLowerCase().includes(item.name.toLowerCase())
-            );
-            if (foodItem) {
-              for (let i = 0; i < item.quantity; i++) {
-                await updateQuantity(foodItem.FoodID, 1);
-              }
-            }
-          }
+  if (commandData.items?.length) {
+    for (const item of commandData.items) {
+
+      const foodItem = foodData.find(f => {
+        const foodName = f.FoodName.toLowerCase();
+        const itemName = item.name.toLowerCase();
+
+        return (
+          foodName.includes(itemName) ||
+          itemName.includes(foodName) ||
+          foodName.split(" ")[0] === itemName.split(" ")[0]
+        );
+      });
+
+      if (foodItem) {
+        for (let i = 0; i < item.quantity; i++) {
+          await updateQuantity(foodItem.FoodID, 1);
         }
-        break;
+
+        speakResponse(`${item.quantity} ${foodItem.FoodName} added to cart`);
+      } else {
+        speakResponse(`${item.name} not found`);
+      }
+    }
+  }
+  break;
 
       case 'REMOVE':
         if (commandData.items?.length) {
@@ -169,54 +182,93 @@ const VoiceAssistant = () => {
   }, [navigate, foodData, updateQuantity, logout]);
 
   const processVoiceCommand = useCallback(async (command) => {
-    setIsProcessing(true);
+  setIsProcessing(true);
+
+  console.log("Sending command:", command);
+
+  try {
+    const res = await fetch("http://127.0.0.1:8000/voice/", {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ transcript: command }),
+    });
+
+    console.log("Response status:", res.status);
+
+    const text = await res.text();
+
+    console.log("Raw response:", text);
+
+    let data;
+
     try {
-      const res = await fetch('http://127.0.0.1:8000/voice/', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ transcript: command }),
-      });
-      const data = await res.json();
+      data = JSON.parse(text);
+    } catch (e) {
+      console.error("JSON parse error:", e);
+      throw new Error("Backend did not return valid JSON");
+    }
 
-      if (data.aiResponse) {
-        setAssistantResponse(data.aiResponse.response);
-        speakResponse(data.aiResponse.response);
+    console.log("Backend response:", data);
+    alert(JSON.stringify(data));
 
-        if (data.aiResponse.command === 'NAVIGATE' && data.aiResponse.page === 'login') {
-          setLoginStep('awaiting_email');
-          speakResponse('Please say your email');
-        } else {
-          await handleCommand(data.aiResponse);
-        }
+    if (data) {
+      const ai = data.aiResponse;
+
+      if (ai?.response) {
+        setAssistantResponse(ai.response);
+        speakResponse(ai.response);
       } else {
         setAssistantResponse('Sorry, I encountered an error.');
         speakResponse('Sorry, I encountered an error.');
       }
-    } catch {
-      setAssistantResponse('Sorry, I could not connect to the server.');
-      speakResponse('Sorry, I could not connect to the server.');
-    } finally {
-      setIsProcessing(false);
+      
+      if (
+        ai?.command === 'NAVIGATE' &&
+        ai?.page === 'login'
+      ) {
+        setLoginStep('awaiting_email');
+        speakResponse('Please say your email');
+      } else {
+        await handleCommand(ai);
+      }
     }
-  }, [speakResponse, handleCommand]);
+  } catch (error) {
+    console.error(error);
+    setAssistantResponse('Sorry, I could not connect to the server.');
+    speakResponse('Sorry, I could not connect to the server.');
+  } finally {
+    setIsProcessing(false);
+  }
+}, [speakResponse, handleCommand]);
 
   const processTranscript = useCallback(async (text) => {
-    if (!text || processedCommands.includes(text)) return;
-    setProcessedCommands(prev => [...prev, text]);
+  console.log("Transcript:", text);
 
-    if (loginStep === 'awaiting_email') {
-      setLoginEmail(text);
-      setLoginStep('awaiting_password');
-      speakResponse('Please say your password');
-      return;
-    }
-    if (loginStep === 'awaiting_password') {
-      await handleLogin(loginEmail, text);
-      return;
-    }
+  if (!text || processedCommands.includes(text)) return;
 
-    await processVoiceCommand(text);
-  }, [processedCommands, loginStep, loginEmail, speakResponse, processVoiceCommand]);
+  setProcessedCommands(prev => [...prev, text]);
+
+  if (loginStep === 'awaiting_email') {
+    setLoginEmail(text);
+    setLoginStep('awaiting_password');
+    speakResponse('Please say your password');
+    return;
+  }
+
+  if (loginStep === 'awaiting_password') {
+    await handleLogin(loginEmail, text);
+    return;
+  }
+
+  await processVoiceCommand(text);
+
+}, [
+  processedCommands,
+  loginStep,
+  loginEmail,
+  speakResponse,
+  processVoiceCommand
+]);
 
   useEffect(() => {
     if (!transcript || !isListening) return;
@@ -342,6 +394,6 @@ const VoiceAssistant = () => {
       <button className="close-button" onClick={closeAssistant}>✕</button>
     </div>
   );
-};
+  };
 
 export default VoiceAssistant;

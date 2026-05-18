@@ -8,43 +8,33 @@ const Footer = () => {
         <div className='Footer'>
             <div className='FooterContent'>
                 <div className='FooterSection'>
-                    <h3>About EchoEats</h3>
-                    <ul>
-                        <li><Link to="/about">Our Story</Link></li>
-                        <li><Link to="/careers">Careers</Link></li>
-                        <li><Link to="/press">Press</Link></li>
-                        <li><Link to="/blog">Blog</Link></li>
-                    </ul>
+                    <h3>About Urban Feast</h3>
+                        <ul>
+                            <li><Link to="/about">About Us</Link></li>
+                            <li><Link to="/">Our Menu</Link></li>
+                            <li><Link to="/cart">Cart</Link></li>
+                        </ul>
                 </div>
                 
                 <div className='FooterSection'>
                     <h3>Quick Links</h3>
                     <ul>
-                        <li><Link to="/home">Home</Link></li>
-                        <li><Link to="/menu">Menu</Link></li>
-                        <li><Link to="/offers">Login/SignUp</Link></li>
-                        <li><Link to="/contact">Contact Us</Link></li>
-                    </ul>
+                        <li><Link to="/">Home</Link></li>
+                        <li><Link to="/about">About</Link></li>
+                        <li><Link to="/">Menu</Link></li>
+                        <li><Link to="/login">Login / Signup</Link></li>
+                        </ul>
                 </div>
                 
-                <div className='FooterSection'>
-                    <h3>Support</h3>
-                    <ul>
-                        <li><Link to="/faq">FAQ</Link></li>
-                        <li><Link to="/terms">Terms of Service</Link></li>
-                        <li><Link to="/privacy">Privacy Policy</Link></li>
-                        <li><Link to="/help">Help Center</Link></li>
-                    </ul>
-                </div>
                 
                 <div className='FooterSection'>
                     <h3>Follow Us</h3>
                     <div className='SocialIcons'>
-                        <a href="https://www.facebook.com/vamshidu10/" target="_blank" rel="noopener noreferrer">FB</a>
-                        <a href="https://x.com/vamshitwts" target="_blank" rel="noopener noreferrer">TW</a>
-                        <a href="https://www.instagram.com/vamshidu/" target="_blank" rel="noopener noreferrer">IG</a>
-                        <a href="https://www.linkedin.com/in/duvamshi/
-                        " target="_blank" rel="noopener noreferrer">LI</a>
+                        <a href="https://github.com/bhumikanaga/Voice_based_food_orderning_system" target="_blank" rel="noopener noreferrer">GH</a>
+                        <a href="https://www.linkedin.com/in/bhumika-naga-a-772862352?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer">LI</a>
+                        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=bhumikanagaa@gmail.com" target="_blank">
+  Email
+</a>
                     </div>
                 </div>
             </div>

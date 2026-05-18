@@ -313,3 +313,13 @@
     }
 }
 
+.qr-section{
+    text-align: center;
+    margin-top: 20px;
+}
+
+.qr-image{
+    width: 200px;
+    height: 200px;
+    border-radius: 12px;
+}

@@ -569,6 +569,12 @@ h1 {
     right: -65px;
 }
 
+.card4{
+    position: absolute;
+    top: 90px;
+    left: 10px;
+}
+
 @keyframes floatCard {
     0%,100% {
         transform: translateY(0);

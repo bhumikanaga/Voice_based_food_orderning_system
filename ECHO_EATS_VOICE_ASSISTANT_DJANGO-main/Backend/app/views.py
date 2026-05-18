@@ -42,11 +42,11 @@ def process_voice(request):
             transcript = data.get('transcript', '')
             
             print("User said:", transcript)
-            
+
             openai_client = OpenAI(
-                api_key=os.getenv("GROQ_API_KEY"),
-                base_url="https://api.groq.com/openai/v1",
-            )
+                api_key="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",
+                base_url="https://api.groq.com/openai/v1"
+                )
             
             with connection.cursor() as cursor:
                 cursor.execute("SELECT FoodName, Price, Category FROM FoodItems")
@@ -173,8 +173,12 @@ Return ONLY the JSON object, no additional text.
             })
             
         except Exception as e:
-            print("Error:", e)
-            return JsonResponse({"error": "Failed to process voice command"}, status=500)
+            import traceback
+            print("VOICE ERROR:")
+            traceback.print_exc()
+            return JsonResponse({
+                "error": str(e)
+                }, status=500)
 
 @csrf_exempt
 def update_quantity(request, id):
@@ -329,39 +333,30 @@ def create_order(request):
             } for item in items])
             
             customer_details = json.dumps({"user_id": user_id})
-            
+
             razorpay_order_id = None
+            order_status = 'placed'
+
             if payment_method == 'UPI':
-                try:
-                    razorpay_order = razorpay_client.order.create({
-                        'amount': int(float(amount) * 100),
-                        'currency': 'INR',
-                        'payment_capture': 1,
-                        'receipt': order_id,
-                        'notes': {
-                            'user_id': user_id,
-                            'order_id': order_id
-                        }
-                    })
-                    razorpay_order_id = razorpay_order['id']
-                    print(f"Razorpay order created: {razorpay_order_id}")
-                except Exception as e:
-                    print(f"Razorpay order creation failed: {e}")
-                    return JsonResponse({"success": False, "error": "Payment gateway error: " + str(e)}, status=500)
+                order_status = 'Order Placed Successfully'
+                razorpay_order_id = "MOCK_ORDER_ID"
+                print("Mock payment mode enabled")
             
             with connection.cursor() as cursor:
                 cursor.execute(
                     """INSERT INTO orders 
-                       (order_id, amount, currency, payment_method, status, items, customer_details, razorpay_order_id) 
-                       VALUES (%s, %s, %s, %s, %s, %s, %s, %s)""",
-                    [order_id, amount, 'INR', payment_method, 'placed', items_json, customer_details, razorpay_order_id]
-                )
+                    (order_id, amount, currency, payment_method, status, items, customer_details, razorpay_order_id) 
+                    VALUES (%s, %s, %s, %s, %s, %s, %s, %s)""",
+                    [order_id, amount, 'INR', payment_method, order_status, items_json, customer_details, razorpay_order_id]
+                    )
             
             response_data = {
                 "success": True,
                 "orderId": order_id,
                 "message": "Order created successfully"
             }
+
+            response_data["mockPayment"] = True
             
             if payment_method == 'UPI' and razorpay_order_id:
                 response_data["razorpayOrderId"] = razorpay_order_id

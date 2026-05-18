@@ -132,95 +132,44 @@ const CartPage = () => {
             throw new Error(orderData.error || "Failed to create order")
         }
 
-        if (!window.Razorpay) {
-            await new Promise((resolve, reject) => {
-                const script = document.createElement('script')
-                script.src = 'https://checkout.razorpay.com/v1/checkout.js'
-                script.onload = resolve
-                script.onerror = reject
-                document.body.appendChild(script)
-            })
+        setOrderMessage('Mock payment successful! Order placed successfully!')
+        setShowOrderPopup(true)
+
+        setTimeout(() => {
+            setOrderMessage('Payment received successfully ✅')
+            setShowOrderPopup(true)
+        }, 3000)
+
+        setTimeout(() => {
+            setOrderMessage('Restaurant is preparing your order 🍕')
+            setShowOrderPopup(true)
+        }, 8000)
+
+        setTimeout(() => {
+            setOrderMessage('Your order has been delivered! Enjoy your meal! 🚚')
+            setShowOrderPopup(true)
+        }, 15000)
+
+// Clear cart
+        for (const item of cartItems) {
+            await updateQuantity(item.FoodID, -item.Quantity)
         }
 
-        const options = {
-            key: 'rzp_test_SdTWYyzys8e6Zq',
-            amount: total * 100,
-            currency: 'INR',
-            name: 'EchoEats',
-            description: 'Food Order Payment',
-            order_id: orderData.razorpayOrderId,
-            handler: async (response) => {
-                try {
-                    const verifyResponse = await fetch("http://127.0.0.1:8000/verify-payment/", {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json',
-                        },
-                        body: JSON.stringify({
-                            razorpay_payment_id: response.razorpay_payment_id,
-                            razorpay_order_id: response.razorpay_order_id,
-                            razorpay_signature: response.razorpay_signature,
-                            orderId: orderData.orderId
-                        })
-                    })
+        setTimeout(() => {
+            setOrderMessage('Your order has been delivered! Enjoy your meal! 🍕')
+            setShowOrderPopup(true)
 
-                    const verifyData = await verifyResponse.json()
+            setTimeout(() => {
+                setShowOrderPopup(false)
+            }, 3000)
+        }, 35000)
 
-                    if (verifyData.success) {
-                        setOrderMessage('Payment successful! Order placed successfully!')
-                        setShowOrderPopup(true)
+        setTimeout(() => {
+            setShowOrderPopup(false)
+        }, 3000)
 
-                        // Clear cart
-                        for (const item of cartItems) {
-                            await updateQuantity(item.FoodID, -item.Quantity)
-                        }
-
-     
-                        setTimeout(() => {
-                            setOrderMessage('Your order has been delivered! Enjoy your meal! 🍕')
-                            setShowOrderPopup(true)
-                            setTimeout(() => {
-                                setShowOrderPopup(false)
-                            }, 3000)
-                        }, 35000)
-
-                    
-                        setTimeout(() => {
-                            setShowOrderPopup(false)
-                        }, 3000)
-
-                        navigate('/orders')
-                    } else {
-                        throw new Error(verifyData.error || "Payment verification failed")
-                    }
-                } catch (error) {
-                    console.error("Verification error:", error)
-                    alert("Payment verification failed: " + error.message)
-                }
-            },
-            prefill: {
-                name: user.name,
-                email: user.email
-            },
-            theme: {
-                color: '#a75e3d'
-            },
-            modal: {
-                ondismiss: () => {
-                    console.log("Payment modal closed")
-                    setLoading(false)
-                }
-            }
-        }
-
-        const razorpay = new window.Razorpay(options)
-        razorpay.on('payment.failed', (response) => {
-            console.error("Payment failed:", response.error)
-            alert(`Payment failed: ${response.error.description}`)
-            setLoading(false)
-        })
-        razorpay.open()
-        
+        navigate('/orders')
+                            
     } catch (error) {
         console.error("Payment error:", error)
         alert("Payment failed: " + error.message)
@@ -249,13 +198,15 @@ const CartPage = () => {
                         >
                             💵 Cash on Delivery
                         </button>
-                        <button 
-                            className="payment-option upi" 
-                            onClick={handleUPI}
-                            disabled={loading}
-                        >
-                            📱 UPI / Card / NetBanking
+                        <button className="payment-option upi" onClick={handleUPI} disabled={loading}>
+                        📱 UPI / Card / NetBanking
                         </button>
+
+                        <div className="qr-section">
+                        <img src="/qr.png" alt="UPI QR" className="qr-image" />
+                        <p>Scan QR to Complete Payment</p>
+                        </div>
+                       
                         <button 
                             className="payment-option cancel" 
                             onClick={() => {

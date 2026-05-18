@@ -51,15 +51,15 @@ const HomePage = () => {
 
                     <div className='HeroFeatures'>
                         <div className='feature-item'>
-                            <span className='feature-number'>500+</span>
+                            <span className='feature-number'>200+</span>
                             <span className='feature-label'>Restaurants</span>
                         </div>
                         <div className='feature-item'>
-                            <span className='feature-number'>20min</span>
+                            <span className='feature-number'>25min</span>
                             <span className='feature-label'>Delivery</span>
                         </div>
                         <div className='feature-item'>
-                            <span className='feature-number'>50k+</span>
+                            <span className='feature-number'>10k+</span>
                             <span className='feature-label'>Happy Customers</span>
                         </div>
                     </div>
@@ -83,6 +83,10 @@ const HomePage = () => {
 
                     <div className="floating-card card3">
                     <span>🍕</span> Fresh & Hot
+                    </div>
+
+                    <div className="floating-card card4">
+                    <span>🟩</span> Pure Veg
                     </div>
                 </div>
             </div>

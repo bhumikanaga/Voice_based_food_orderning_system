@@ -1,1 +1,3 @@
-GROQ_API_KEY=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
+GROQ_API_KEY=your_key_here
+RAZORPAY_KEY_ID=your_key
+RAZORPAY_KEY_SECRET=your_secret

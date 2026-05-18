@@ -44,7 +44,8 @@ def process_voice(request):
             print("User said:", transcript)
 
             openai_client = OpenAI(
-                api_key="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",
+                GROQ_API_KEY = os.getenv("GROQ_API_KEY"),
+                api_key=os.getenv("GROQ_API_KEY"),
                 base_url="https://api.groq.com/openai/v1"
                 )
             

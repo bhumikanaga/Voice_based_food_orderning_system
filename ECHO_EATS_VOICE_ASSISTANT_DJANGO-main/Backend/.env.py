@@ -1,3 +1,0 @@
-GROQ_API_KEY=your_key_here
-RAZORPAY_KEY_ID=your_key
-RAZORPAY_KEY_SECRET=your_secret
